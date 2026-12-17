@@ -108,6 +108,7 @@ footer a{color:var(--brand)}
   var $=function(i){return document.getElementById(i)};
   var g=$('gross'), o=$('other'), mk=$('mokafaa');
   var fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+  var money=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 
   // ---- الأرقام الرسمية (راجع صفحة المصادر) ----
   var MIN_WAGE = 2700, MAX_WAGE = 16700;   // nosi.gov.eg — 1 يناير 2026
@@ -137,8 +138,8 @@ footer a{color:var(--brand)}
     var tr=document.createElement('tr');
     if(cls) tr.className=cls;
     tr.innerHTML='<td>'+label+(why?'<span class="why">'+why+'</span>':'')+'</td>'+
-      '<td class="n">'+(monthly===null?'—':fmt.format(monthly))+'</td>'+
-      '<td class="n">'+(annual===null?'—':fmt.format(annual))+'</td>';
+      '<td class="n">'+(monthly===null?'—':money.format(monthly))+'</td>'+
+      '<td class="n">'+(annual===null?'—':money.format(annual))+'</td>';
     return tr;
   }
   function calc(){
@@ -154,8 +155,8 @@ footer a{color:var(--brand)}
     var taxY=taxOn(taxable), taxM=taxY/12;
     var net=gross-ins-taxM;
 
-    $('net').textContent=fmt.format(Math.round(net*100)/100);
-    $('netsub').textContent='من إجمالي '+fmt.format(gross)+' — خصم '+fmt.format(Math.round(ins*100)/100)+' تأمينات و'+fmt.format(Math.round(taxM*100)/100)+' ضريبة';
+    $('net').textContent=money.format(Math.round(net*100)/100);
+    $('netsub').textContent='من إجمالي '+fmt.format(gross)+' — خصم '+money.format(Math.round(ins*100)/100)+' تأمينات و'+money.format(Math.round(taxM*100)/100)+' ضريبة';
 
     var tb=$('rows'); tb.innerHTML='';
     tb.appendChild(row('الراتب الإجمالي',gross,annualGross,'الأساس اللي كل حاجة بتتحسب عليه'));
